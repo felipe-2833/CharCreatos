@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <meta charset="UTF-8">
+    <title>CharCreator</title>
+</head>
+<body>
+<nav class="navbar bg-base-300 shadow-sm">
+    <div class="flex-1">
+        <a class="btn btn-ghost text-xl">EpicTask</a>
+    </div>
+    <div class="flex-none">
+        <ul class="menu menu-horizontal px-1">
+            <li>
+                <details>
+                    <summary>🌎</summary>
+                    <ul class="bg-base-100 rounded-t-none p-2">
+                        <li><a href="?lang=pt_BR">🇧🇷</a></li>
+                        <li><a href="?lang=en_US">🏴󠁧󠁢󠁥󠁮󠁧󠁿</a></li>
+                        <li><a href="?lang=es_ES">🏴󠁧󠁢󠁥󠁮󠁧󠁿</a></li>
+                    </ul>
+                </details>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<a href="/characters/new" class="btn btn-primary" th:text="#{character.new}"></a>
+
+<div th:if="${message}" role="alert" class="alert alert-success alert-soft m-4">
+    <span th:text="${message}"></span>
+</div>
+
+<main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 place-items-center gap-4 p-8">
+    <div th:each="character : ${characters}" class="card card-border bg-base-300 w-96">
+
+        <div class="card-body items-center">
+            <h2 th:text="${characters.name}" class="card-title"></h2>
+            <p th:text="${characters.species}" ></p>
+            <div th:text="${characters.startingLevel + 'lvl'}"
+                 class="radial-progress bg-secondary text-secondary-content border-secondary border-4"
+                 th:style="${'--value:' + characters.startingLevel}" th:aria-valuenow="${characters.startingLevel}" role="progressbar">
+            </div>
+            <p th:text="${characters.specialAbility}" ></p>
+            <p th:text="${characters.bio}" ></p>
+            <p th:text="${characters.creationDate}" ></p>
+        </div>
+
+        <div class="card-actions justify-end m-4">
+            <button class="btn btn-primary" th:text="#{delete}"></button>
+        </div>
+    </div>
+</body>
+</html>
